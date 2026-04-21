@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Liste des Livres</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Titre</th>
+        <th>Auteur</th>
+        <th>Quantité</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for l in livres %}
+    <tr>
+        <td>{{ l.titre }}</td>
+        <td>{{ l.auteur }}</td>
+        <td>{{ l.quantite }}</td>
+        <td>
+            <a href="/update/{{l.id}}/" class="btn btn-warning">Modifier</a>
+            <a href="/delete/{{l.id}}/" class="btn btn-danger">Supprimer</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
